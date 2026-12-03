@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Plano {
+  GRATIS
+  BASICO
+  PRO
+}
+
+model Usuario {
+  id                String    @id @default(uuid())
+  nome              String
+  email             String    @unique
+  senha             String
+  plano             Plano
+  historias_salvas  Int       @default(3)
+  historias_geradas Int       @default(3)
+  crianca           Crianca[]
+}
+
+model TemasFavoritos {
+  id      String    @id @default(uuid())
+  nome    String
+  crianca Crianca[]
+}
+
+model TemasEvitar {
+  id      String    @id @default(uuid())
+  nome    String
+  crianca Crianca[]
+}
+
+model Crianca {
+  id              String           @id @default(uuid())
+  nome            String
+  idade           String
+  paginas         Int              @default(5)
+  usuarioid       String
+  usuario         Usuario          @relation(fields: [usuarioid], references: [id], onDelete: Cascade)
+  temas_favoritos TemasFavoritos[]
+  temas_evitar    TemasEvitar[]
+  historias       Historia[]
+}
+
+model PaginaHistoria {
+  id          String   @id @default(uuid())
+  numero      Int
+  texto       String
+  imagem_url  String?
+  historia_id String
+  historia    Historia @relation(fields: [historia_id], references: [id], onDelete: Cascade)
+}
+
+model Historia {
+  id                  String           @id @default(uuid())
+  titulo              String
+  crianca_id          String
+  crianca             Crianca          @relation(fields: [crianca_id], references: [id], onDelete: Cascade)
+  temas_identificados String[]
+  paginas             PaginaHistoria[]
+  criado_em           DateTime         @default(now())
+}
