@@ -5,7 +5,8 @@ import { cadastroSchema, loginSchema } from "../zod/zod"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm as useRHForm } from "react-hook-form";
-import router from "next/router";
+import { useRouter } from 'next/navigation';
+
 import { toast } from "sonner"
 type AbaAtiva = {
     setAbativa: Dispatch<SetStateAction<boolean>>
@@ -18,6 +19,7 @@ export default function Cadastro({ setAbativa }: AbaAtiva) {
     const [versenha, setVerSenha] = useState<boolean>(false)
     const [carregando, setCarregando] = useState<boolean>(false)
     const [loginAtivo, setLoginAtivo] = useState<boolean>(false)
+    const rota = useRouter()
     type FormValues = {
         nome?: string;
         email: string;
@@ -42,6 +44,7 @@ export default function Cadastro({ setAbativa }: AbaAtiva) {
             })
             if (response.status === 201) {
                 toast.success("Usuário criado com sucesso")
+                rota.push("/home")
             }
         } catch (error) {
 
@@ -61,6 +64,7 @@ export default function Cadastro({ setAbativa }: AbaAtiva) {
             })
             if (response.status === 200) {
                 toast.success("Login realizado com sucesso")
+                rota.push("/home")
             } else {
                 toast.error("Email ou senha incorretos !")
             }

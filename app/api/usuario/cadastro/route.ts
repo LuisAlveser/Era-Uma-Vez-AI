@@ -27,6 +27,7 @@ export async function POST(request: NextRequest) {
         id: usuario.id,
         email: usuario.email,
         nome: usuario.nome,
+        plano: usuario.plano,
         historias_salvas: usuario.historias_salvas,
         historias_geradas: usuario.historias_geradas,
     }
